@@ -1,15 +1,21 @@
 const articles = [
   {
+    "title": "AI Evals: Are You Measuring What You Think You Are?",
+    "url": "https://www.linkedin.com/pulse/ai-evals-you-measuring-what-think-fahim-ahamed-jwrtc",
+    "image": "/assets/article-thumbnails/light/ai-evals-are-you-measuring-what-you-think-you-are.webp",
+    "category": "AI Engineering"
+  },
+  {
     "title": "What a Reranker Fixes That Vector Search Can't",
     "url": "https://www.linkedin.com/pulse/what-reranker-fixes-vector-search-cant-fahim-ahamed-j2uac",
     "image": "/assets/article-thumbnails/light/what-a-reranker-fixes-that-vector-search-can-t.webp",
-    "category": "Generative AI"
+    "category": "AI Engineering"
   },
   {
     "title": "Is Your RAG Failing at Retrieval or Generation?",
     "url": "https://www.linkedin.com/pulse/your-rag-failing-retrieval-generation-fahim-ahamed-pbgje",
     "image": "/assets/article-thumbnails/light/is-your-rag-failing-at-retrieval-or-generation.webp",
-    "category": "Generative AI",
+    "category": "AI Engineering",
     "featured": 1
   },
   {
@@ -170,7 +176,7 @@ const articles = [
     "title": "Context Rot in LLMs: Why Bigger Isn't Always Better",
     "url": "https://www.linkedin.com/pulse/context-rot-llms-why-bigger-isnt-always-better-fahim-ahamed-xvxre",
     "image": "/assets/article-thumbnails/light/context-rot-in-llms-why-bigger-isn-t-always-better.webp",
-    "category": "Generative AI"
+    "category": "AI Engineering"
   },
   {
     "title": "Graph Theory and Data Science: Connecting the Dots for Smarter Analytics",
@@ -194,7 +200,7 @@ const articles = [
     "title": "Context Engineering: The Craft of Feeding LLMs the Right Stuff",
     "url": "https://www.linkedin.com/pulse/context-engineering-craft-feeding-large-language-models-fahim-ahamed-gfgje",
     "image": "/assets/article-thumbnails/light/context-engineering-the-craft-of-feeding-large-language-models-the-right-stuff.webp",
-    "category": "Generative AI"
+    "category": "AI Engineering"
   },
   {
     "title": "From Deep Blue to Chain-of-Thought: How Machines Slowly Learned to Reason",
@@ -345,7 +351,7 @@ const articles = [
     "title": "MCP vs API: How AI Agents Are Getting a Smarter Standard for Integration",
     "url": "https://www.linkedin.com/pulse/mcp-vs-api-how-ai-agents-getting-smarter-standard-fahim-ahamed-fwgxe",
     "image": "/assets/article-thumbnails/light/mcp-vs-api-how-ai-agents-are-getting-a-smarter-standard-for-integration.webp",
-    "category": "Generative AI"
+    "category": "AI Engineering"
   },
   {
     "title": "PyTorch vs TensorFlow: Which Deep Learning Framework Should You Use?",
@@ -357,7 +363,7 @@ const articles = [
     "title": "Fine-Tuning vs. Prompt Engineering: What's the Best Way to Customize LLMs?",
     "url": "https://www.linkedin.com/pulse/fine-tuning-vs-prompt-engineering-whats-best-way-customize-ahamed-jkxre",
     "image": "/assets/article-thumbnails/light/fine-tuning-vs-prompt-engineering-what-s-the-best-way-to-customize-llms.webp",
-    "category": "Generative AI"
+    "category": "AI Engineering"
   },
   {
     "title": "Prompt Injection Attacks: A Growing Risk for Generative AI",

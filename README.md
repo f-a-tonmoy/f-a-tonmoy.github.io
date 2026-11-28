@@ -86,7 +86,7 @@ node tools/check-articles.js
 
 ## Adding content
 
-- **Article:** add an entry at the top of `assets/data/articles.js` with its light thumbnail path (the dark one is found by swapping the folder). `featured` (1–6, one per category) picks the homepage's six and their order.
+- **Article:** add an entry at the top of `assets/data/articles.js` with its light thumbnail path (the dark one is found by swapping the folder). Leave `image` out to show a category placeholder until the art exists. `featured` (1–6, at most one per category, so one of the seven tabs sits out) picks the homepage's six and their order.
 - **Data story:** add an `<article class="story">` at the top of `pages/data-stories.html` and renumber the rest. The homepage reads that page and shows its first three, so nothing else needs editing.
 
 ## Deploy

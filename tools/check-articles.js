@@ -18,7 +18,8 @@ const dup = (kind, key, label) => {
 
 articles.forEach((a, i) => {
   const label = `#${i + 1} "${String(a.title).slice(0, 40)}"`;
-  for (const field of ['title', 'url', 'image', 'category']) {
+  // image is optional: an article without one shows the category placeholder until its art exists
+  for (const field of ['title', 'url', 'category']) {
     if (typeof a[field] !== 'string' || !a[field].trim()) problems.push(`${label}: missing ${field}`);
   }
   dup('url', a.url, label);
@@ -29,13 +30,15 @@ articles.forEach((a, i) => {
   if (!tabs.includes(a.category)) problems.push(`${label}: category "${a.category}" has no tab on pages/writing.html`);
   if (a.featured) {
     dup('featured', String(a.featured), label);
-    dup('category', a.category, label); // the homepage shows one featured piece per category
+    dup('category', a.category, label); // the homepage shows at most one featured piece per category
   }
 });
 
+// the homepage grid holds six: one piece from each of six tabs, so a tab can sit out
+const HOME_FEATURED = 6;
 const order = [...seen.featured.keys()].map(Number).sort((a, b) => a - b).join(',');
-if (order !== tabs.map((_, i) => i + 1).join(',')) {
-  problems.push(`featured must be numbered 1..${tabs.length} (one per tab), found: ${order || 'none'}`);
+if (order !== Array.from({ length: HOME_FEATURED }, (_, i) => i + 1).join(',')) {
+  problems.push(`featured must be numbered 1..${HOME_FEATURED}, found: ${order || 'none'}`);
 }
 
 if (problems.length) {
@@ -43,4 +46,4 @@ if (problems.length) {
   console.error(`\n${problems.length} problem(s) in ${articles.length} articles.`);
   process.exit(1);
 }
-console.log(`OK: ${articles.length} articles, ${tabs.length} tabs, featured 1..${tabs.length}.`);
+console.log(`OK: ${articles.length} articles, ${tabs.length} tabs, featured 1..${HOME_FEATURED}.`);

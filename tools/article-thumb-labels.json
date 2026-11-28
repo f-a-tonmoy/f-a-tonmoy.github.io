@@ -1,10 +1,11 @@
 [
+ {"match": "AI Evals:", "label": "Is your eval measuring the right thing?", "keywords": ["evals", "measurement", "noise"], "motif": "evalnoise"},
  {"match": "What a Reranker Fixes", "label": "Rerankers fix what vector search can't", "keywords": ["RAG", "reranking", "retrieval"], "motif": "rerank"},
  {"match": "Is Your RAG Failing", "label": "Where did your RAG break?", "keywords": ["RAG", "retrieval", "evaluation"], "motif": "ragsuspects"},
  {"match": "The Number Behind", "label": "The AI score behind layoffs was broken", "keywords": ["layoffs", "metrics", "data quality"], "motif": "timeseries", "variant": "break"},
  {"match": "Why \"Thinking Mode\"", "label": "Thinking mode won't stop hallucinations", "keywords": ["LLMs", "reasoning", "hallucination"], "motif": "reasoning", "variant": "chain"},
  {"match": "Bagging, Boosting", "label": "Bagging, boosting, stacking explained", "keywords": ["ensembles", "trees", "variance"], "motif": "tree", "variant": "ensemble"},
- {"match": "Four Ways to Fix Class", "label": "Four fixes for class imbalance", "keywords": ["class imbalance", "SMOTE", "resampling"], "motif": "rebalance"},
+ {"match": "Four Ways to Fix Class", "label": "Four fixes|for class imbalance", "keywords": ["class imbalance", "SMOTE", "resampling"], "motif": "rebalance"},
  {"match": "Your Anonymized", "label": "Anonymized data isn't anonymous", "keywords": ["privacy", "re-identification", "anonymization"], "motif": "sampling", "variant": "reid"},
  {"match": "Your Cross-Validation", "label": "Your cross-validation is lying", "keywords": ["validation", "leakage", "overfitting"], "motif": "kfold", "variant": "leak"},
  {"match": "Why Smart People", "label": "Smart people still get fooled by AI", "keywords": ["human bias", "trust", "AI literacy"], "motif": "sounds"},
@@ -14,7 +15,7 @@
  {"match": "Can We Really Trust", "label": "Can you trust p-values?", "keywords": ["p-values", "hypothesis tests", "statistics"], "motif": "pvalue"},
  {"match": "The Real Limits", "label": "What AI still can't do", "keywords": ["limits", "reasoning", "reliability"], "motif": "wall", "variant": null},
  {"match": "It Takes Only 250", "label": "250 bad examples poison LLMs", "keywords": ["data poisoning", "LLM security", "backdoors"], "motif": "poison"},
- {"match": "The Age of AI Slop", "label": "The age of AI slop", "keywords": ["AI content", "web quality", "trust"], "motif": "slop"},
+ {"match": "The Age of AI Slop", "label": "The age of|AI slop", "keywords": ["AI content", "web quality", "trust"], "motif": "slop"},
  {"match": "Why AI Can't Replace", "label": "AI can't replace humans yet", "keywords": ["human judgment", "automation", "work"], "motif": "handoff", "variant": null},
  {"match": "AI Hype or AI Bubble", "label": "AI hype or AI bubble?", "keywords": ["hype cycle", "investment", "markets"], "motif": "hype"},
  {"match": "Data Science vs Statistics", "label": "Data science vs statistics", "keywords": ["history", "statistics", "methods"], "motif": "vs", "variant": "pvalue|scatter"},
@@ -89,5 +90,5 @@
  {"match": "Shapley Values", "label": "Shapley values for explainability", "keywords": ["SHAP", "attribution", "game theory"], "motif": "shapbars"},
  {"match": "LIME:", "label": "LIME: explaining one prediction", "keywords": ["LIME", "local explanations", "surrogates"], "motif": "limewhy"},
  {"match": "Beyond the Black Box", "label": "Why explainability matters", "keywords": ["black box", "explainability", "trust"], "motif": "whyfour"},
- {"match": "The Hidden Bias", "label": "Can we fix AI bias?", "keywords": ["bias", "fairness", "audits"], "motif": "biasgap"}
+ {"match": "The Hidden Bias", "label": "Can we fix|AI bias?", "keywords": ["bias", "fairness", "audits"], "motif": "biasgap"}
 ]

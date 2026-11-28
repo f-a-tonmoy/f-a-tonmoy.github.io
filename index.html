@@ -386,7 +386,7 @@
         var grid = document.getElementById('featured-writing');
         if (!grid || typeof articles === 'undefined') return;
 
-        // Six hand-picked pieces, one per category. `featured` in articles.js is
+        // Six hand-picked pieces, at most one per category. `featured` in articles.js is
         // the running order, so both the choice and its sequence live with the data.
         grid.innerHTML = articles
           .filter(function (a) { return a.featured; })
