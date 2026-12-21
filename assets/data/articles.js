@@ -1,5 +1,11 @@
 const articles = [
   {
+    "title": "Mechanistic Interpretability: Looking Inside an LLM",
+    "url": "https://www.linkedin.com/pulse/mechanistic-interpretability-looking-inside-llm-fahim-ahamed-4uhwc",
+    "image": "/assets/article-thumbnails/light/mechanistic-interpretability-looking-inside-an-llm.webp",
+    "category": "Explainable AI"
+  },
+  {
     "title": "AI Evals: Are You Measuring What You Think You Are?",
     "url": "https://www.linkedin.com/pulse/ai-evals-you-measuring-what-think-fahim-ahamed-jwrtc",
     "image": "/assets/article-thumbnails/light/ai-evals-are-you-measuring-what-you-think-you-are.webp",
