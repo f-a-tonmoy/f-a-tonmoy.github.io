@@ -1,5 +1,5 @@
 [
- {"match": "Mechanistic Interpretability:", "label": "Looking inside an LLM", "keywords": ["interpretability", "SAEs", "circuits"], "motif": "saefeat"},
+ {"match": "Mechanistic Interpretability:", "label": "Looking inside an LLM", "keywords": ["interpretability", "SAEs", "circuits"], "motif": "layerstack"},
  {"match": "AI Evals:", "label": "Is your eval measuring the right thing?", "keywords": ["evals", "measurement", "noise"], "motif": "evalnoise"},
  {"match": "What a Reranker Fixes", "label": "Rerankers fix what vector search can't", "keywords": ["RAG", "reranking", "retrieval"], "motif": "rerank"},
  {"match": "Is Your RAG Failing", "label": "Where did your RAG break?", "keywords": ["RAG", "retrieval", "evaluation"], "motif": "ragsuspects"},

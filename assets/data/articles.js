@@ -3,7 +3,8 @@ const articles = [
     "title": "Mechanistic Interpretability: Looking Inside an LLM",
     "url": "https://www.linkedin.com/pulse/mechanistic-interpretability-looking-inside-llm-fahim-ahamed-4uhwc",
     "image": "/assets/article-thumbnails/light/mechanistic-interpretability-looking-inside-an-llm.webp",
-    "category": "Explainable AI"
+    "category": "Explainable AI",
+    "featured": 6
   },
   {
     "title": "AI Evals: Are You Measuring What You Think You Are?",
@@ -338,8 +339,7 @@ const articles = [
     "title": "Inside the Mind of AI: Reward Hacking, Scheming, and Transparency",
     "url": "https://www.linkedin.com/pulse/inside-mind-ai-reward-hacking-scheming-transparency-fahim-ahamed-vbute",
     "image": "/assets/article-thumbnails/light/inside-the-mind-of-ai-reward-hacking-scheming-and-transparency.webp",
-    "category": "Explainable AI",
-    "featured": 6
+    "category": "Explainable AI"
   },
   {
     "title": "Semantic Compression in AI: Learning More by Storing Less",
