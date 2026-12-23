@@ -280,7 +280,7 @@
           <h2>Behind the Numbers</h2>
           <a class="section-link" href="/pages/data-stories.html">All stories</a>
         </div>
-        <!-- filled from pages/data-stories.html: its three newest stories -->
+        <!-- filled from pages/data-stories.html: its three newest stories, minus any marked data-home="off" -->
         <div class="case-grid" id="latest-stories"></div>
       </section>
 
@@ -397,13 +397,14 @@
 
       // The three newest data stories. pages/data-stories.html lists them newest first and is
       // the only place a story is written, so adding one there updates this section too.
+      // data-home="off" on a story keeps it off the homepage.
       (function () {
         var grid = document.getElementById('latest-stories');
         if (!grid || typeof esc === 'undefined') return;
         fetch('/pages/data-stories.html')
           .then(function (res) { if (!res.ok) throw new Error(res.status); return res.text(); })
           .then(function (html) {
-            var stories = new DOMParser().parseFromString(html, 'text/html').querySelectorAll('.story');
+            var stories = new DOMParser().parseFromString(html, 'text/html').querySelectorAll('.story:not([data-home="off"])');
             grid.innerHTML = Array.prototype.slice.call(stories, 0, 3).map(function (story) {
               var link = story.querySelector('.story-title a');
               var img = story.querySelector('.story-media img');
