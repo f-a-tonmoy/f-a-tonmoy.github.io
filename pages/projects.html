@@ -73,8 +73,11 @@
             </div>
           </div>
           <div class="map-group" data-group="ai-ml">
-            <a class="map-group-head" href="#ai-ml">ML &amp; Deep Learning <span>6</span></a>
+            <a class="map-group-head" href="#ai-ml">ML &amp; Deep Learning <span>7</span></a>
             <div class="map-tiles">
+              <a class="map-tile" href="#p-wrist-fracture-detection" data-tip="Shortcut Learning in Pediatric Wrist Fracture Detection">
+                <img src="/assets/project-thumbnails/light/wrist-fracture-detection.webp" srcset="/assets/project-thumbnails/light/wrist-fracture-detection-600.webp 600w, /assets/project-thumbnails/light/wrist-fracture-detection.webp 1200w" sizes="(max-width: 560px) 90vw, 260px" alt="Shortcut Learning in Pediatric Wrist Fracture Detection" loading="lazy" />
+              </a>
               <a class="map-tile" href="#p-clinical-risk-modeling" data-tip="Clinical Risk Modeling &amp; Unsupervised Structure Analysis">
                 <img src="/assets/project-thumbnails/light/clinical-risk-modeling.webp" srcset="/assets/project-thumbnails/light/clinical-risk-modeling-600.webp 600w, /assets/project-thumbnails/light/clinical-risk-modeling.webp 1200w" sizes="(max-width: 560px) 45vw, 200px" alt="Clinical Risk Modeling &amp; Unsupervised Structure Analysis" loading="lazy" />
               </a>
@@ -154,6 +157,20 @@
           <h2>Machine Learning & Deep Learning</h2>
         </div>
         <div class="project-list">
+          <article class="project has-media" id="p-wrist-fracture-detection">
+            <span class="project-thumb">
+              <img src="/assets/project-thumbnails/light/wrist-fracture-detection.webp" srcset="/assets/project-thumbnails/light/wrist-fracture-detection-600.webp 600w, /assets/project-thumbnails/light/wrist-fracture-detection.webp 1200w" sizes="(max-width: 900px) calc(100vw - 32px), 380px" alt="" loading="lazy" />
+            </span>
+            <div>
+              <h3>Shortcut Learning in Pediatric Wrist Fracture Detection</h3>
+              <ul class="detail-list">
+                <li>Preprocessed <strong>20,327</strong> pediatric X-rays with patient-level splits, and created <strong>3,509</strong> examples of normal X-rays with a cast to counter a severe class imbalance.</li>
+                <li>Developed and compared HOG + SIFT, CNN, VGG, and ViT detectors; fine-tuned <strong>VGG19</strong> performed best, with <strong>0.98 ROC AUC</strong> and <strong>94%</strong> localization accuracy on detected fractures.</li>
+                <li>Evaluated robustness through masking, Grad-CAM, and external validation, revealing <strong>shortcut learning</strong> on casts (false positives up from <strong>7% to 74%</strong>) and limited generalization to new hospitals.</li>
+              </ul>
+              <p class="project-tools">Python, PyTorch, torchvision, scikit-learn, NumPy, pandas, Matplotlib</p>
+            </div>
+          </article>
           <article class="project has-media" id="p-clinical-risk-modeling">
             <span class="project-thumb">
               <img src="/assets/project-thumbnails/light/clinical-risk-modeling.webp" srcset="/assets/project-thumbnails/light/clinical-risk-modeling-600.webp 600w, /assets/project-thumbnails/light/clinical-risk-modeling.webp 1200w" sizes="(max-width: 900px) calc(100vw - 32px), 380px" alt="" loading="lazy" />

@@ -38,7 +38,7 @@ The UI is a "Data-Noir" system: a near-black base with a plotting-grid backgroun
 
 - **Light and dark themes.** First visit follows the system setting; the toggle overrides it and the choice is remembered.
 - **Theme-matched project art.** Every project thumbnail comes in a light and a dark version, and the page swaps between them with the theme.
-- **Projects treemap.** An at-a-glance board of all ten projects, sized by how many each group holds; clicking a tile jumps to the project and draws a trace around its card.
+- **Projects treemap.** An at-a-glance board of all eleven projects, sized by how many each group holds; clicking a tile jumps to the project and draws a trace around its card.
 - **Click to enlarge** on project thumbnails and data-story images (native `<dialog>`, keyboard accessible).
 - **Contact.** Email links copy the address on desktop and open the mail app on touch devices.
 - **No third-party requests on load.** Fonts are self-hosted, and reduced-motion is respected throughout.

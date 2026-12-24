@@ -2752,9 +2752,9 @@ h3 {
 
 /* ============================================================
    Projects index: the portfolio as a treemap.
-   Five equal tile columns: Analytics 1 | ML 3 | Engineering 1, every
-   group two tiles tall. Area is exactly proportional to project count
-   (2 : 6 : 2), every tile is the same 16:9 size, and no slot is empty.
+   Analytics 2 | ML 7 | Engineering 2. ML runs a row of three over a row of
+   four; the side columns are sized so their two 16:9 tiles come out exactly
+   as tall, so the board stays flush and no slot is empty.
    Tiles are the real thumbnails.
    ============================================================ */
 
@@ -2765,13 +2765,16 @@ h3 {
 }
 
 .portfolio-map {
-  /* tile width = (board - 2 inner tile gaps - 3 groups x (24px padding + 2px border)
-     - 2 board gaps) / 5. Each column is then its tiles plus its own chrome. */
-  --tile: calc((100% - 2 * var(--gap-xs) - 78px - 2 * var(--gap-sm)) / 5);
+  /* Let F = board - 2 board gaps - 3 groups x (24px padding + 2px border), g = tile gap,
+     M = ML's tile area, t = a side tile. Equal heights need 2t = (M - 2g)/3 + (M - 3g)/4,
+     and the widths need M + 2t = F, so M = (12F + 17g) / 19 and t = (F - M) / 2. */
+  --free: calc(100% - 2 * var(--gap-sm) - 78px);
+  --ml: calc((12 * var(--free) + 17 * var(--gap-xs)) / 19);
+  --tile: calc((var(--free) - var(--ml)) / 2);
   display: grid;
   grid-template-columns:
     calc(var(--tile) + 26px)
-    calc(3 * var(--tile) + 2 * var(--gap-xs) + 26px)
+    calc(var(--ml) + 26px)
     calc(var(--tile) + 26px);
   gap: var(--gap-sm);
 }
@@ -2825,8 +2828,17 @@ h3 {
   gap: var(--gap-xs);
 }
 
+/* twelfths: the first three tiles span four, the other four span three */
 .map-group[data-group="ai-ml"] .map-tiles {
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+}
+
+.map-group[data-group="ai-ml"] .map-tile {
+  grid-column: span 3;
+}
+
+.map-group[data-group="ai-ml"] .map-tile:nth-child(-n + 3) {
+  grid-column: span 4;
 }
 
 .map-tile {
@@ -2867,18 +2879,26 @@ h3 {
     grid-column: 1;
   }
 
-  /* stacked, every group is full width: all run ML's three-up grid so tiles stay
-     one size, and the two-tile groups centre rather than leave a gap at the end */
-  .map-group[data-group] .map-tiles {
+  /* stacked, every group is full width: ML keeps its three over four, and the two-tile
+     groups match its top row and centre rather than leave a gap at the end */
+  .map-group:not([data-group="ai-ml"]) .map-tiles {
     grid-template-columns: repeat(auto-fit, calc((100% - 2 * var(--gap-xs)) / 3));
     justify-content: center;
   }
 }
 
-/* phones: two-up, so tiles are large enough to read and 2 / 6 / 2 fill whole rows */
+/* phones: two-up, so tiles are large enough to read; ML's first runs full width so its seven fill whole rows */
 @media (max-width: 560px) {
   .map-group[data-group] .map-tiles {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .map-group[data-group="ai-ml"] .map-tile:nth-child(n) {
+    grid-column: span 1;
+  }
+
+  .map-group[data-group="ai-ml"] .map-tile:first-child {
+    grid-column: 1 / -1;
   }
 }
 
