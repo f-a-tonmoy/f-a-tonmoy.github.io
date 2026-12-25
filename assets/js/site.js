@@ -127,11 +127,18 @@
   var navToggle = document.querySelector('.nav-toggle');
   var nav = document.querySelector('.nav');
   if (navToggle && nav) {
-    navToggle.addEventListener('click', function () {
-      var open = nav.classList.toggle('open');
+    var setMenu = function (open) {
+      nav.classList.toggle('open', open);
       navToggle.classList.toggle('open', open);
       navToggle.setAttribute('aria-expanded', String(open));
+    };
+    navToggle.addEventListener('click', function () { setMenu(!nav.classList.contains('open')); });
+    // Touching the page or scrolling it closes the drawer. pointerdown, not click: iOS sends
+    // no click to the document for a tap on plain text.
+    document.addEventListener('pointerdown', function (e) {
+      if (!header.contains(e.target)) setMenu(false);
     });
+    window.addEventListener('scroll', function () { setMenu(false); }, { passive: true });
     // Esc closes the drawer and hands focus back to the button that opened it
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape' && nav.classList.contains('open')) {
@@ -143,14 +150,22 @@
 
   // Scroll state: back-to-top visibility (after 500px) and the header's lifted
   // edge (after 40px). One listener drives both.
+  // Below 1320px back-to-top floats over the text column, so there it shows only while
+  // scrolling up or once the footer is in view, never while reading down the page.
   var btt = document.querySelector('.back-to-top');
   if (btt || header) {
+    var clearOfText = window.matchMedia('(min-width: 1320px)');
+    var lastY = window.scrollY, goingUp = false;
     var onScroll = function () {
+      var y = window.scrollY;
+      if (y !== lastY) goingUp = y < lastY;
+      lastY = y;
       if (btt) {
-        btt.classList.toggle('visible', window.scrollY > 500);
-        if (footer) btt.style.setProperty('--footer-lift', Math.max(0, window.innerHeight - footer.getBoundingClientRect().top) + 'px');
+        var lift = footer ? Math.max(0, window.innerHeight - footer.getBoundingClientRect().top) : 0;
+        btt.classList.toggle('visible', y > 500 && (goingUp || lift > 0 || clearOfText.matches));
+        btt.style.setProperty('--footer-lift', lift + 'px');
       }
-      if (header) header.classList.toggle('is-scrolled', window.scrollY > 40);
+      if (header) header.classList.toggle('is-scrolled', y > 40);
     };
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', onScroll);
@@ -376,6 +391,15 @@
       toast.classList.remove('visible');
     }, 1800);
   }
+
+  // --- Card links named for screen readers ------------------------
+  // "GitHub" and "Read paper" repeat on every card, and a screen reader's list of links
+  // reads them without the card around them. Add the card's title to each name.
+  document.querySelectorAll('.card > a, .project-link').forEach(function (link) {
+    var card = link.closest('.card, .project, .story');
+    var heading = card && card.querySelector('h3, h2');
+    if (heading) link.setAttribute('aria-label', link.textContent.trim() + ': ' + heading.textContent.trim());
+  });
 
   // --- Missing thumbnail -> labelled placeholder -------------------
   // Delegated in the capture phase because error events don't bubble. The sweep

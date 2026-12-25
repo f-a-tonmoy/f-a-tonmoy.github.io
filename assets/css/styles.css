@@ -1467,7 +1467,7 @@ h3 {
   position: relative;
   display: block;
   width: calc((100% - 36px) / 3);
-  min-width: 240px;
+  min-width: 290px; /* fits the whole placeholder */
 }
 
 .article-search input {
@@ -1518,6 +1518,15 @@ h3 {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--gap-md);
+}
+
+/* writing.html un-hides it on phones while there are more articles to show */
+.article-more {
+  margin-top: var(--gap-md);
+}
+
+.article-more[hidden] {
+  display: none;
 }
 
 /* When the list is rebuilt by a filter or a search, the new set fades up. The first few are offset
@@ -1861,12 +1870,21 @@ h3 {
     display: flex;
   }
 
+  /* hangs under the bar and over the page, so opening it never moves the content */
   .nav {
+    position: absolute;
+    inset: 100% -1px auto; /* -1px: lines up with the bar's outer border */
     display: none;
-    width: 100%;
+    max-height: calc(100vh - 96px); /* a phone on its side: scroll inside the drawer */
+    max-height: calc(100dvh - 96px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
     flex-direction: column;
-    padding: 8px 0 4px;
-    border-top: 1px solid var(--line);
+    padding: 8px 12px 4px;
+    border: 1px solid var(--line);
+    border-radius: 0 0 var(--radius) var(--radius);
+    background: var(--surface);
+    box-shadow: var(--shadow-soft);
     opacity: 0;
     transform: translateY(-6px);
     transition: opacity 0.18s var(--ease-out), transform 0.18s var(--ease-out), display 0.18s allow-discrete;
@@ -1952,8 +1970,7 @@ h3 {
 
   .stats,
   .card-grid,
-  .education-grid,
-  .article-card-grid {
+  .education-grid {
     grid-template-columns: 1fr;
   }
 
@@ -1973,6 +1990,10 @@ h3 {
   .project {
     grid-template-columns: 1fr;
     gap: 8px;
+  }
+
+  .contact {
+    gap: var(--gap-lg); /* stacked: the 80px is a column gap */
   }
 
   .contact-actions {
@@ -2212,6 +2233,7 @@ h3 {
 
   .stats {
     margin-bottom: 64px;
+    padding: 0; /* the .section rule above would add empty bands inside the rules */
   }
 
   h1 {
@@ -2737,13 +2759,41 @@ h3 {
     gap: 18px;
   }
 
+  .article-card-grid,
   .case-grid,
   .project-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
+/* tablets, two across: an odd last card on the homepage takes the whole row, picture left and
+   text right, instead of sitting alone beside a gap */
+@media (min-width: 561px) and (max-width: 900px) {
+  :is(.case-grid, .project-grid) > :last-child:nth-child(odd) {
+    display: grid;
+    grid-template: 1fr auto / repeat(2, minmax(0, 1fr));
+    grid-column: 1 / -1;
+    column-gap: var(--gap-md); /* so the picture is exactly as wide as the cards above */
+    padding-bottom: 0;
+  }
+
+  :is(.case-grid, .project-grid) > :last-child:nth-child(odd) > :is(.article-thumb, .project-thumb) {
+    grid-row: 1 / span 2;
+    align-self: start; /* keeps its 16:9 shape when the text runs taller */
+    border-right: 1px solid var(--line-soft);
+  }
+
+  :is(.case-grid, .project-grid) > :last-child:nth-child(odd) :is(.article-title, h3) {
+    min-height: 0; /* no neighbour to line up with */
+  }
+
+  .project-grid > :last-child:nth-child(odd) > :is(.project-link, .project-links) {
+    margin-bottom: 18px;
+  }
+}
+
 @media (max-width: 560px) {
+  .article-card-grid,
   .case-grid,
   .project-grid {
     grid-template-columns: minmax(0, 1fr);

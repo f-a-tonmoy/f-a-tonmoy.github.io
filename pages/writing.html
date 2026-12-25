@@ -109,6 +109,7 @@
           <div class="article-count" id="article-count" aria-live="polite"></div>
         </div>
         <div class="article-card-grid" id="article-grid"></div>
+        <button class="button secondary article-more" id="article-more" type="button" hidden>Show more</button>
       </section>
     </main>
 
@@ -122,10 +123,14 @@
       const count = document.querySelector('#article-count');
       const tabs = Array.from(document.querySelectorAll('.tab-button'));
       const searchInput = document.querySelector('#article-search-input');
+      const more = document.querySelector('#article-more');
+      const phone = matchMedia('(max-width: 560px)'); // the small-screen breakpoint in styles.css
+      const PAGE = 12; // phones only: one column of all the articles runs to 38 screens
 
       let activeCategory = 'All';
       let searchTerm = '';
       let searchTimer;
+      let limit = PAGE;
 
       function render(animate) {
         const term = searchTerm.trim().toLowerCase();
@@ -134,12 +139,14 @@
           const matchesSearch = !term || article.title.toLowerCase().includes(term);
           return matchesCategory && matchesSearch;
         });
+        const shown = phone.matches ? filtered.slice(0, limit) : filtered;
         if (filtered.length === 0) {
           grid.innerHTML = '<p class="article-empty" role="status">No articles match these filters.</p>';
         } else {
-          grid.innerHTML = filtered.map(articleCard).join('');
+          grid.innerHTML = shown.map(articleCard).join('');
         }
-        count.textContent = `${filtered.length} article${filtered.length === 1 ? '' : 's'}`;
+        more.hidden = shown.length === filtered.length;
+        count.textContent = `${more.hidden ? '' : `${shown.length} of `}${filtered.length} article${filtered.length === 1 ? '' : 's'}`;
         grid.classList.toggle('is-updating', Boolean(animate));
         if (animate) {
           grid.querySelectorAll('.article-card').forEach((card, i) => {
@@ -157,6 +164,7 @@
           tab.classList.add('active');
           tab.setAttribute('aria-pressed', 'true');
           activeCategory = tab.dataset.filter;
+          limit = PAGE;
           clearTimeout(searchTimer);
           render(true);
         });
@@ -165,11 +173,21 @@
       if (searchInput) {
         searchInput.addEventListener('input', (event) => {
           searchTerm = event.target.value;
+          limit = PAGE;
           // wait for a pause in typing: rebuilding on every keystroke would restart the fade each time
           clearTimeout(searchTimer);
           searchTimer = setTimeout(() => render(true), 150);
         });
       }
+
+      more.addEventListener('click', () => {
+        const first = grid.children.length;
+        limit += PAGE;
+        render();
+        // the button moves down or goes away, so carry on from the first new article
+        grid.children[first].focus({ preventScroll: true });
+      });
+      phone.addEventListener('change', () => render()); // turning the phone crosses the breakpoint
 
       render();
     </script>
